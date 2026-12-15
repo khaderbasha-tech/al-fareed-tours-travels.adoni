@@ -1,0 +1,966 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Al Fareed Tours and Travels - Umrah with best service.">
+  <title>AL FAREED TOURS AND TRAVELS</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #07111f;
+      --bg2: #0b1b2d;
+      --card: #10263a;
+      --gold: #e8c477;
+      --blue: #38c9ff;
+      --white: #f5f7fb;
+      --muted: #aab8c8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 85px;
+    }
+
+    body {
+      font-family: "DM Sans", sans-serif;
+      background: var(--bg);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1150px, 92%);
+      margin: auto;
+    }
+
+    /* HEADER */
+    header {
+      min-height: 430px;
+      padding: 75px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(rgba(4,12,24,.80), rgba(4,12,24,.92)),
+        url("https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=1800&q=85") center/cover;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      width: 350px;
+      height: 350px;
+      border-radius: 50%;
+      background: var(--blue);
+      filter: blur(150px);
+      opacity: .15;
+      top: -150px;
+      left: -100px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .bismillah {
+      font-family: "Cairo", sans-serif;
+      color: var(--gold);
+      font-size: 2rem;
+      margin-bottom: 15px;
+    }
+
+    .main-title {
+      color: var(--gold);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      text-shadow: 0 0 12px rgba(232,196,119,.6);
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 8px rgba(232,196,119,.4); }
+      to { text-shadow: 0 0 25px rgba(232,196,119,.9), 0 0 40px rgba(56,201,255,.3); }
+    }
+
+    .hero-subtitle {
+      color: white;
+      font-size: 1.5rem;
+      margin-top: 18px;
+    }
+
+    .hero-tagline {
+      color: var(--muted);
+      margin-top: 12px;
+      letter-spacing: 2px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 24px;
+      border-radius: 30px;
+      font-weight: 700;
+      transition: .3s;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #111;
+      box-shadow: 0 0 18px rgba(232,196,119,.25);
+    }
+
+    .btn-outline {
+      color: var(--blue);
+      border: 1px solid var(--blue);
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0 22px rgba(56,201,255,.4);
+    }
+
+    /* NAVIGATION */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(5,15,28,.95);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid rgba(56,201,255,.2);
+    }
+
+    .nav-inner {
+      min-height: 65px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      padding: 12px;
+    }
+
+    nav a {
+      color: white;
+      font-weight: 600;
+      transition: .3s;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+      text-shadow: 0 0 12px var(--gold);
+    }
+
+    /* COMMON SECTIONS */
+    section {
+      padding: 75px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .eyebrow {
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: .8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 2.7rem);
+      color: white;
+      margin-bottom: 15px;
+    }
+
+    .gold {
+      color: var(--gold);
+    }
+
+    .section-intro {
+      color: var(--muted);
+      max-width: 700px;
+      margin: auto;
+      line-height: 1.8;
+    }
+
+    /* OFFICE SLIDER */
+    .office-section {
+      padding: 35px 0;
+      background: #091827;
+    }
+
+    .slider {
+      height: 380px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      border: 1px solid rgba(232,196,119,.3);
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1s;
+      background-position: center;
+      background-size: cover;
+    }
+
+    .slide.active {
+      opacity: 1;
+    }
+
+    .slider-caption {
+      position: absolute;
+      z-index: 3;
+      bottom: 20px;
+      left: 20px;
+      background: rgba(0,0,0,.65);
+      padding: 12px 18px;
+      border-radius: 10px;
+      color: var(--gold);
+    }
+
+    /* ABOUT */
+    .about-box {
+      background: linear-gradient(145deg, #10263a, #091827);
+      border: 1px solid rgba(56,201,255,.2);
+      padding: 35px;
+      border-radius: 20px;
+      line-height: 2;
+      color: #d8e2ed;
+      box-shadow: 0 0 30px rgba(0,0,0,.2);
+      white-space: pre-line;
+    }
+
+    /* SERVICES */
+    .service-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .service-card {
+      padding: 28px 20px;
+      background: var(--card);
+      border: 1px solid rgba(56,201,255,.2);
+      border-radius: 16px;
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 700;
+      transition: .3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-7px);
+      border-color: var(--gold);
+      box-shadow: 0 0 22px rgba(232,196,119,.15);
+    }
+
+    .service-icon {
+      display: block;
+      font-size: 2.2rem;
+      margin-bottom: 14px;
+    }
+
+    /* PACKAGES */
+    .package-section {
+      background: #091827;
+    }
+
+    .package-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+    }
+
+    .package-card {
+      background: var(--card);
+      border: 1px solid rgba(232,196,119,.2);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: .3s;
+    }
+
+    .package-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 0 25px rgba(56,201,255,.15);
+    }
+
+    .package-card img {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .package-card h3 {
+      color: var(--gold);
+      font-size: 1.1rem;
+      padding: 18px 18px 8px;
+    }
+
+    .package-card p {
+      color: var(--muted);
+      padding: 0 18px 20px;
+      line-height: 1.6;
+      font-size: .92rem;
+    }
+
+    /* ZIYARAT GALLERY */
+    .ziyarat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 25px;
+    }
+
+    .ziyarat-card {
+      padding: 25px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #142c41, #091a2b);
+      border: 1px solid rgba(232,196,119,.25);
+      box-shadow: 0 10px 35px rgba(0,0,0,.2);
+    }
+
+    .ziyarat-card h3 {
+      color: #ffe8ae;
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .ziyarat-card > p {
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .ziyarat-photos {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .ziyarat-photos img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 12px;
+      cursor: pointer;
+      border: 1px solid rgba(56,201,255,.2);
+      transition: .3s;
+    }
+
+    .ziyarat-photos img:hover {
+      transform: scale(1.035);
+      border-color: var(--gold);
+      box-shadow: 0 0 20px rgba(232,196,119,.3);
+    }
+
+    /* PHOTO VIEWER */
+    .photo-viewer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(0,0,0,.95);
+      align-items: center;
+      justify-content: center;
+      padding: 65px 70px;
+    }
+
+    .photo-viewer.active {
+      display: flex;
+    }
+
+    .photo-viewer img {
+      max-width: 100%;
+      max-height: 80vh;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 0 35px rgba(56,201,255,.18);
+    }
+
+    .photo-viewer button {
+      position: absolute;
+      border: 1px solid rgba(232,196,119,.5);
+      background: #10283b;
+      color: #ffe8ae;
+      border-radius: 50%;
+      width: 46px;
+      height: 46px;
+      cursor: pointer;
+      font-size: 1.3rem;
+    }
+
+    .photo-close {
+      top: 20px;
+      right: 25px;
+    }
+
+    .photo-prev {
+      left: 18px;
+    }
+
+    .photo-next {
+      right: 18px;
+    }
+
+    #photoCounter {
+      position: absolute;
+      bottom: 18px;
+      color: #ffe8ae;
+    }
+
+    /* CONTACT */
+    .contact-section {
+      background: linear-gradient(145deg, #10263a, #06101d);
+      text-align: center;
+    }
+
+    .contact-card {
+      max-width: 750px;
+      margin: auto;
+      padding: 35px;
+      border: 1px solid rgba(232,196,119,.3);
+      border-radius: 20px;
+      background: rgba(255,255,255,.03);
+    }
+
+    .contact-card p {
+      margin: 18px 0;
+      color: #d8e2ed;
+      line-height: 1.8;
+    }
+
+    .contact-card a {
+      color: var(--gold);
+    }
+
+    .contact-actions {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-top: 25px;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      background: #030912;
+      border-top: 1px solid rgba(56,201,255,.2);
+      padding: 25px 15px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    footer span {
+      color: var(--gold);
+    }
+
+    /* REVEAL ANIMATION */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 700px) {
+      header {
+        min-height: 400px;
+        padding: 55px 15px;
+      }
+
+      .bismillah {
+        font-size: 1.5rem;
+      }
+
+      .hero-subtitle {
+        font-size: 1.15rem;
+      }
+
+      .hero-tagline {
+        font-size: .8rem;
+        letter-spacing: 1px;
+      }
+
+      .nav-inner {
+        gap: 15px;
+      }
+
+      nav a {
+        font-size: .85rem;
+      }
+
+      .slider {
+        height: 250px;
+      }
+
+      .about-box {
+        padding: 22px;
+        font-size: .92rem;
+      }
+
+      .ziyarat-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .ziyarat-photos img {
+        height: 135px;
+      }
+
+      .photo-viewer {
+        padding: 55px 48px;
+      }
+
+      .contact-card {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HERO HEADER -->
+  <header>
+    <div class="hero-content">
+      <div class="bismillah">بسم الله الرحمن الرحيم</div>
+
+      <h1 class="main-title">🕋 AL FAREED TOURS AND TRAVELS 🕌</h1>
+
+      <h2 class="hero-subtitle">UMRAH WITH BEST SERVICE</h2>
+
+      <p class="hero-tagline">
+        TRUST US, CHOOSE US, AND TRAVEL WITH US
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#package" class="btn btn-gold">Explore Packages</a>
+        <a href="#contact" class="btn btn-outline">Contact Us</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#package">Packages</a>
+      <a href="#experience">Ziyarat Gallery</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- OFFICE SLIDER -->
+  <section class="office-section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Welcome to our office</p>
+        <h2 class="section-title">Our <span class="gold">Office</span></h2>
+      </div>
+
+      <div class="slider">
+        <div class="slide active"
+          style="background-image:url('https://i.ytimg.com/vi/6bF4rl_BmRA/maxresdefault.jpg')">
+        </div>
+
+        <div class="slide"
+          style="background-image:url('https://i.ytimg.com/vi/STpTGRis_q0/hq720.jpg')">
+        </div>
+
+        <div class="slider-caption">
+          AL FAREED TOURS AND TRAVELS
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Who we are</p>
+        <h2 class="section-title">About <span class="gold">Us</span></h2>
+      </div>
+
+      <div class="about-box reveal">
+ASSALAMUALAIKUM WA RAHMATULLAHI WA BARAKATUH...
+
+MERE PYARE BHAIYO AUR BEHNO...
+
+KYA AAP BHI UMRAH KA PAAK SAFAR IKHTIYAR KARNA CHAHTE HAIN..?
+
+TOH PHIR - EK BAAR ZARUR CHOOSE KIJIYE...
+
+"AL FAREED TOURS AND TRAVELS" KO!
+
+YAHAN MILTI HAI AAPKO - UMRAH WITH THE BEST SERVICE!
+
+BEHTAREEN REHNUMAI, AARAAMDA SAFAR, AUR DIL SE KHIDMAT...
+
+HAMARE SAATH CHALEIN AUR MEHSOOS KAREIN EK YAADGAAR IBADATI SAFAR!
+
+TRUST US... CHOOSE US... AND TRAVEL WITH US!
+
+TOH AAIYE... MAIN AAPKO LE CHALTA HOON HAMARE OFFICE KI TARAF...
+
+YAHI HAI HAMARA OFFICE - AL FAREED TOURS AND TRAVELS!
+
+JAHAN SE SHURU HOTA HAI AAPKA ROOHANI SAFAR... MAKKA AUR MADINA KI TARAF....
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">What we offer</p>
+        <h2 class="section-title">Our <span class="gold">Services</span></h2>
+      </div>
+
+      <div class="service-list">
+        <div class="service-card reveal">
+          <span class="service-icon">🛂</span>
+          Passport Apply
+        </div>
+
+        <div class="service-card reveal">
+          <span class="service-icon">🧾</span>
+          PAN Card Apply
+        </div>
+
+        <div class="service-card reveal">
+          <span class="service-icon">📸</span>
+          Passport Size Photo
+        </div>
+
+        <div class="service-card reveal">
+          <span class="service-icon">📄</span>
+          Lamination
+        </div>
+
+        <div class="service-card reveal">
+          <span class="service-icon">✈️</span>
+          Train & Flight Ticket Booking
+        </div>
+
+        <div class="service-card reveal">
+          <span class="service-icon">🖨️</span>
+          Xerox (B/W & Colour)
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UMRAH PACKAGES -->
+  <section id="package" class="package-section">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Your spiritual journey</p>
+        <h2 class="section-title">Our Umrah <span class="gold">Package Includes</span></h2>
+        <p class="section-intro">
+          Travel with comfort, care and guidance throughout your blessed journey.
+        </p>
+      </div>
+
+      <div class="package-grid">
+
+        <div class="package-card reveal">
+          <img src="https://static.pbcdn.in/cdn/images/bu/travel/fullwidth/visa.png" alt="Visa">
+          <h3>Visa + Insurance</h3>
+          <p>Complete visa processing with travel insurance.</p>
+        </div>
+
+        <div class="package-card reveal">
+          <img src="https://black-and-white.co.in/wp-content/uploads/2025/01/Dry-Cleaners-1.jpg" alt="Laundry service">
+          <h3>Laundry Service</h3>
+          <p>Laundry service throughout your journey.</p>
+        </div>
+
+        <div class="package-card reveal">
+          <img src="https://darussalam.in/cdn/shop/files/ZamZamwater.webp?v=1757252337" alt="Zam Zam water">
+          <h3>Zam Zam 5Ltrs</h3>
+          <p>5 liters of blessed Zam Zam water.</p>
+        </div>
+
+        <div class="package-card reveal">
+          <img src="https://www.nicepng.com/png/detail/77-772784_volvo-bus-png-hd.png" alt="Transport">
+          <h3>Makkah & Madina Transport</h3>
+          <p>Comfortable transport for local transfers.</p>
+        </div>
+
+        <div class="package-card reveal">
+          <img src="https://gbkbags.com/cdn/shop/files/1_Black_Combo_1000X1000px.jpg?v=1745410210" alt="Travel bags">
+          <h3>1 Luggage + 1 Shoulder Bag</h3>
+          <p>Travel bags for your journey essentials.</p>
+        </div>
+
+        <div class="package-card reveal">
+          <img src="https://dazzlingdawn.com/images/backend/Makkah's%20Grand%20Vision.jpeg" alt="Makkah shuttle">
+          <h3>Makkah Shuttle Service</h3>
+          <p>Shuttle service for convenient travel.</p>
+        </div>
+
+        <div class="package-card reveal">
+          <img src="https://i.guim.co.uk/img/media/6753e9044ea8ba7c4454fb16714195968e5643ae/810_421_1836_1469/master/1836.jpg?width=1200&quality=85&auto=format&fit=max&s=a2be6f33e8f8dbe844e7139b1ae0541d" alt="Madinah hotel">
+          <h3>Madina Hotel 100 Mtrs</h3>
+          <p>Hotel accommodation near Masjid An-Nabawi.</p>
+        </div>
+
+        <div class="package-card reveal">
+          <img src="https://www.flightright.com/wp-content/uploads/2024/09/travelling-by-night-advantages-and-disadvantages.jpg" alt="Air ticket">
+          <h3>Round Air Ticket</h3>
+          <p>Round-trip air ticket arrangements.</p>
+        </div>
+
+        <div class="package-card reveal">
+          <img src="https://nutritionconnect.org/sites/default/files/2025-03/nutrition%20canva%2023_1.png" alt="Food">
+          <h3>Hygienic Food</h3>
+          <p>Fresh and hygienic meals during your journey.</p>
+        </div>
+
+        <div class="package-card reveal">
+          <img src="https://etimg.etb2bimg.com/photo/109825919.cms" alt="Salam Air flight">
+          <h3>Via + Direct Flight (Salam Air)</h3>
+          <p>Flight arrangements with Salam Air.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MAKKAH AND MADINAH GALLERY -->
+  <section id="experience">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Sacred destinations</p>
+        <h2 class="section-title">Explore Our <span class="gold">Ziyarat Gallery</span></h2>
+        <p class="section-intro">
+          Discover the blessed places of Makkah and Madinah.
+          Click on any photograph to view it in full size.
+        </p>
+      </div>
+
+      <div class="ziyarat-grid">
+
+        <!-- MAKKAH GALLERY -->
+        <div class="ziyarat-card reveal">
+          <h3>🕋 Makkah Ziyarat</h3>
+          <p>Explore the holy places of Makkah</p>
+
+          <div class="ziyarat-photos" data-gallery="makkah">
+            <img src="https://www.rcmc.gov.sa/getmedia/7d14c5df-7689-4a0d-8162-f666bc6dfb34/numbers-img.jpg" alt="Makkah Ziyarat 1">
+            <img src="https://i.ytimg.com/vi/lt7JMGrumhI/sddefault.jpg" alt="Makkah Ziyarat 2">
+            <img src="https://i.ytimg.com/vi/a6oZRt-GKwQ/maxresdefault.jpg" alt="Makkah Ziyarat 3">
+            <img src="https://i.ytimg.com/vi/zwxOeXQ-xa8/hq720.jpg" alt="Makkah Ziyarat 4">
+          </div>
+        </div>
+
+        <!-- MADINAH GALLERY -->
+        <div class="ziyarat-card reveal">
+          <h3>🕌 Madinah Ziyarat</h3>
+          <p>Explore the beautiful places of Madinah</p>
+
+          <div class="ziyarat-photos" data-gallery="madinah">
+            <img src="https://i.pinimg.com/564x/56/1c/11/561c11e7118612d967ce9f79e67e1003.jpg" alt="Madinah Ziyarat 1">
+            <img src="https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=900&q=85" alt="Madinah Ziyarat 2">
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PHOTO LIGHTBOX -->
+  <div class="photo-viewer" id="photoViewer" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button class="photo-close" id="photoClose" aria-label="Close">×</button>
+    <button class="photo-prev" id="photoPrev" aria-label="Previous photo">❮</button>
+    <img id="viewerImage" src="" alt="Full size ziyarat photograph">
+    <button class="photo-next" id="photoNext" aria-label="Next photo">❯</button>
+    <p id="photoCounter"></p>
+  </div>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">We are here to help</p>
+        <h2 class="section-title">Contact <span class="gold">Us</span></h2>
+      </div>
+
+      <div class="contact-card reveal">
+        <p>
+          <strong>📍 Office Address:</strong><br>
+          Fareed Saheb Street, Beside Naqshabandia Masjid, Adoni.
+        </p>
+
+        <p>
+          <strong>📞 B. GHOUSE:</strong><br>
+          <a href="tel:+919381849052">+91 9381840952</a>
+        </p>
+
+        <p>
+          <strong>📞 S. ABBU:</strong><br>
+          <a href="tel:+919885861933">+91 9885861933</a>
+        </p>
+
+        <p>
+          <strong>✉️ Email:</strong><br>
+          <a href="mailto:abbubakkar1987@gmail.com">abbubakkar1987@gmail.com</a>
+        </p>
+
+        <div class="contact-actions">
+          <a class="btn btn-gold" href="https://wa.me/919381849052" target="_blank" rel="noopener">
+            WhatsApp Us
+          </a>
+
+          <a class="btn btn-outline" href="https://maps.app.goo.gl/dE1nzASEemsePJCd9" target="_blank" rel="noopener">
+            View Office Location
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>
+      &copy; <span id="year"></span> AL FAREED TOURS AND TRAVELS
+    </p>
+    <p>Designed with ❤️ | <span>@DESIGN BY KHADER BASHA</span></p>
+  </footer>
+
+  <script>
+    // AUTOMATIC IMAGE SLIDER
+    let currentSlide = 0;
+    const slides = document.querySelectorAll(".slide");
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.toggle("active", i === index);
+      });
+    }
+
+    if (slides.length > 1) {
+      setInterval(() => {
+        currentSlide = (currentSlide + 1) % slides.length;
+        showSlide(currentSlide);
+      }, 3500);
+    }
+
+    // SCROLL REVEAL ANIMATION
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach((element) => {
+      observer.observe(element);
+    });
+
+    // PHOTO VIEWER - KEEP EACH CITY'S PHOTOS IN ITS OWN GALLERY
+    const viewer = document.getElementById("photoViewer");
+    const viewerImage = document.getElementById("viewerImage");
+    const counter = document.getElementById("photoCounter");
+    const closeButton = document.getElementById("photoClose");
+    const prevButton = document.getElementById("photoPrev");
+    const nextButton = document.getElementById("photoNext");
+
+    let activeGallery = [];
+    let activePhoto = 0;
+    let previousFocus = null;
+
+    function showPhoto(index) {
+      if (!activeGallery.length) return;
+
+      activePhoto = (index + activeGallery.length) % activeGallery.length;
+      const photo = activeGallery[activePhoto];
+
+      viewerImage.src = photo.src;
+      viewerImage.alt = photo.alt;
+      counter.textContent = `${activePhoto + 1} / ${activeGallery.length}`;
+    }
+
+    document.querySelectorAll(".ziyarat-photos").forEach((gallery) => {
+      const photos = [...gallery.querySelectorAll("img")];
+
+      photos.forEach((photo, index) => {
+        photo.addEventListener("click", () => {
+          activeGallery = photos;
+          previousFocus = document.activeElement;
+          showPhoto(index);
+          viewer.classList.add("active");
+          closeButton.focus();
+        });
+      });
+    });
+
+    function closeViewer() {
+      viewer.classList.remove("active");
+      viewerImage.src = "";
+      if (previousFocus) previousFocus.focus();
+    }
+
+    closeButton.addEventListener("click", closeViewer);
+    prevButton.addEventListener("click", () => showPhoto(activePhoto - 1));
+    nextButton.addEventListener("click", () => showPhoto(activePhoto + 1));
+
+    viewer.addEventListener("click", (event) => {
+      if (event.target === viewer) closeViewer();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (!viewer.classList.contains("active")) return;
+
+      if (event.key === "Escape") closeViewer();
+      if (event.key === "ArrowRight") showPhoto(activePhoto + 1);
+      if (event.key === "ArrowLeft") showPhoto(activePhoto - 1);
+    });
+
+    // AUTOMATIC COPYRIGHT YEAR
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
