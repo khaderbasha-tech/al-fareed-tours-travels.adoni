@@ -212,7 +212,7 @@
       line-height: 1.8;
     }
 
-    /* OFFICE SLIDER */
+   /* OFFICE SLIDER */
 .office-section {
   padding: 35px 0;
   background: #091827;
@@ -225,17 +225,19 @@
   overflow: hidden;
   border-radius: 18px;
   border: 1px solid rgba(232,196,119,.3);
-  display: grid;
+  transition: height 0.5s;
 }
 
 .slide {
-  grid-area: 1 / 1;
+  position: absolute;
+  inset: 0;
   opacity: 0;
   transition: opacity 1s;
   pointer-events: none;
 }
 
 .slide.active {
+  position: relative;
   opacity: 1;
   pointer-events: auto;
 }
@@ -255,6 +257,12 @@
   padding: 12px 18px;
   border-radius: 10px;
   color: var(--gold);
+}
+
+@media (max-width: 600px) {
+  .slider {
+    max-width: 100%;
+  }
 }
 
     /* ABOUT */
@@ -683,7 +691,6 @@
           <img src="office/office2.jpg" alt="Our Office 2">
         </div>
 
-
         <div class="slider-caption">
           AL FAREED TOURS AND TRAVELS
         </div>
@@ -1062,5 +1069,18 @@ JAHAN SE SHURU HOTA HAI AAPKA ROOHANI SAFAR... MAKKA AUR MADINA KI TARAF....
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
 
+    <script>
+function fixSliderHeight() {
+  var slider = document.querySelector('.slider');
+  var img = document.querySelector('.slide.active img');
+  if (slider && img) {
+    slider.style.height = img.offsetHeight + 'px';
+  }
+}
+window.addEventListener('load', fixSliderHeight);
+window.addEventListener('resize', fixSliderHeight);
+setInterval(fixSliderHeight, 500);
+</script>
+    
 </body>
 </html>
