@@ -213,45 +213,49 @@
     }
 
     /* OFFICE SLIDER */
-    .office-section {
-      padding: 35px 0;
-      background: #091827;
-    }
+.office-section {
+  padding: 35px 0;
+  background: #091827;
+}
 
-    .slider {
-      height: 550px;
-      max-width: 500px;
-      margin: 0 auto;
-      position: relative;
-      overflow: hidden;
-      border-radius: 18px;
-      border: 1px solid rgba(232,196,119,.3);
-    }
+.slider {
+  max-width: 500px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid rgba(232,196,119,.3);
+  display: grid;
+}
 
-    .slide {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      transition: opacity 1s;
-      background-position: center;
-      background-size: contain;
-      background-repeat: no-repeat;
-    }
+.slide {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity 1s;
+  pointer-events: none;
+}
 
-    .slide.active {
-      opacity: 1;
-    }
+.slide.active {
+  opacity: 1;
+  pointer-events: auto;
+}
 
-    .slider-caption {
-      position: absolute;
-      z-index: 3;
-      bottom: 20px;
-      left: 20px;
-      background: rgba(0,0,0,.65);
-      padding: 12px 18px;
-      border-radius: 10px;
-      color: var(--gold);
-    }
+.slide img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.slider-caption {
+  position: absolute;
+  z-index: 3;
+  bottom: 20px;
+  left: 20px;
+  background: rgba(0,0,0,.65);
+  padding: 12px 18px;
+  border-radius: 10px;
+  color: var(--gold);
+}
 
     /* ABOUT */
     .about-box {
@@ -671,13 +675,14 @@
       </div>
 
       <div class="slider">
-        <div class="slide active"
-          style="background-image:url('office/office1.jpg')">
+        <div class="slide active">
+          <img src="office/office1.jpg" alt="Our Office 1">
         </div>
 
-        <div class="slide"
-          style="background-image:url('office/office2.jpg')">
+        <div class="slide">
+          <img src="office/office2.jpg" alt="Our Office 2">
         </div>
+
 
         <div class="slider-caption">
           AL FAREED TOURS AND TRAVELS
