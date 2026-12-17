@@ -639,23 +639,24 @@
     }
 }
 
-    .walking-traveller {
+   .walking-traveller {
     position: fixed;
     right: 15px;
-    bottom: 20px;
-    width: 110px;
-    z-index: 999;
+    bottom: 15px;
+    width: 180px;
+    z-index: 9999;
     pointer-events: none;
 }
 
 .walking-traveller img {
     width: 100%;
     height: auto;
+    object-fit: contain;
 }
 
 @media (max-width: 768px) {
     .walking-traveller {
-        width: 65px;
+        width: 100px;
         right: 5px;
         bottom: 10px;
     }
@@ -1106,7 +1107,8 @@ setInterval(fixSliderHeight, 500);
 </script>
 
 <div class="walking-traveller">
-    <img src="animation/traveller.gif" alt="Walking Traveller">
+    <img src="animation/traveller.gif"
+         alt="Umrah pilgrim walking">
 </div>
     
 </body>
