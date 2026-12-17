@@ -638,6 +638,29 @@
         max-width: 260px;
     }
 }
+
+    .walking-traveller {
+    position: fixed;
+    right: 15px;
+    bottom: 20px;
+    width: 110px;
+    z-index: 999;
+    pointer-events: none;
+}
+
+.walking-traveller img {
+    width: 100%;
+    height: auto;
+}
+
+@media (max-width: 768px) {
+    .walking-traveller {
+        width: 65px;
+        right: 5px;
+        bottom: 10px;
+    }
+}
+    
   </style>
 </head>
 
@@ -1081,6 +1104,10 @@ window.addEventListener('load', fixSliderHeight);
 window.addEventListener('resize', fixSliderHeight);
 setInterval(fixSliderHeight, 500);
 </script>
+
+<div class="walking-traveller">
+    <img src="animation/traveller.gif" alt="Walking Traveller">
+</div>
     
 </body>
 </html>
