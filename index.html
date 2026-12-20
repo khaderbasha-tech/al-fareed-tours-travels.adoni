@@ -639,13 +639,17 @@
     }
 }
 
-  /* WALKING HAJJI ANIMATION */
+ /* WALKING HAJJI WITH JEDDAH AIRPORT BACKGROUND */
 .walking-track {
   position: relative;
   width: 100%;
   height: 320px;
   overflow: hidden;
-  background: transparent;
+
+  background-image: url("animation/Jeddah.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .walking-man {
@@ -654,7 +658,9 @@
   left: -250px;
   height: 300px;
   width: auto;
-  animation: walkAcross 10s linear infinite, walkBob 0.7s ease-in-out infinite;
+
+  animation: walkAcross 10s linear infinite,
+             walkBob 0.7s ease-in-out infinite;
 }
 
 @keyframes walkAcross {
@@ -667,13 +673,17 @@
   50% { transform: translateY(-7px) rotate(1deg); }
 }
 
-/* Phone ke liye chota */
+/* MOBILE RESPONSIVE */
 @media (max-width: 600px) {
-  .walking-track { height: 230px; }
-  .walking-man { height: 220px; }
+  .walking-track {
+    height: 230px;
+  }
+
+  .walking-man {
+    height: 220px;
+  }
 }
-    
-  </style>
+    </style>
 </head>
 
 <body>
